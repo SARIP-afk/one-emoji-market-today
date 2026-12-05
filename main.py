@@ -30,8 +30,13 @@ def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     # Exactly one emoji, no words, no trailing newline: nothing else.
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as f:
         f.write(EMOJI)
+    # Verify what the judge will read: exactly one emoji, nothing else.
+    # Fail loudly instead of silently submitting a wrong file.
+    with open(out_path, encoding="utf-8") as f:
+        assert f.read() == EMOJI, "entry.txt must hold exactly one emoji"
 
 
 if __name__ == "__main__":
